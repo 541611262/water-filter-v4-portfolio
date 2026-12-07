@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>滤芯管家 V4 · 作品集演示</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">≈</span><span>滤芯管家 <small>V4</small></span></a>
+      <a class="language-link" href="../" lang="en">English</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="demo-note">作品集演示 · 虚构数据</p>
+      <h1>售后工作台</h1>
+      <p>查看换芯计划、处理工单，也可以预览旧台账导入。</p>
+    </section>
+    <section class="metrics" aria-label="工作台统计" id="metrics"></section>
+    <nav class="tabs" aria-label="工作台功能">
+      <button type="button" data-view="devices" aria-pressed="true">装机与到期</button>
+      <button type="button" data-view="orders" aria-pressed="false">工单</button>
+      <button type="button" data-view="import" aria-pressed="false">导入预览</button>
+    </nav>
+    <section class="panel" id="devices" aria-labelledby="devices-title">
+      <div class="section-head">
+        <div><h2 id="devices-title">换芯计划</h2><p>点击设备名称查看周期和换芯日期。</p></div>
+        <label class="field">按提醒状态筛选
+          <select id="filter"><option value="all">全部设备</option><option value="overdue">已逾期</option><option value="soon">7 天内到期</option><option value="later">待跟进</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>客户与设备</th><th>装机地点</th><th>下次换芯</th><th>提醒状态</th></tr></thead><tbody id="device-rows"></tbody></table>
+      </div>
+    </section>
+    <section class="panel" id="orders" aria-labelledby="orders-title" hidden>
+      <div class="section-head"><div><h2 id="orders-title">服务工单</h2><p>可完成演示工单，刷新后恢复初始数据。</p></div></div>
+      <div id="order-rows" class="orders"></div>
+      <p class="status" id="order-message" role="status"></p>
+    </section>
+    <section class="panel" id="import" aria-labelledby="import-title" hidden>
+      <div class="section-head">
+        <div><h2 id="import-title">旧台账导入</h2><p>使用示例 CSV 体验表头识别、日期转换和去重。</p></div>
+        <button type="button" id="preview" class="primary">生成导入预览</button>
+      </div>
+      <pre id="sample" aria-label="虚构 CSV 示例"></pre>
+      <div id="preview-results" class="preview" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="details"><form method="dialog"><button type="submit" class="secondary">关闭</button></form><div id="details-content"></div></dialog>
+</body>
+</html>

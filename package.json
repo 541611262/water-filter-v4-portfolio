@@ -1,0 +1,14 @@
+{
+  "name": "water-filter-v4-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node demo/build.mjs",
+    "demo": "npm run build && node demo/serve.mjs"
+  }
+}

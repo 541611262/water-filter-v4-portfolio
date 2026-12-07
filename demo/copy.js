@@ -1,0 +1,26 @@
+export const translations = {
+  en: {
+    statuses: { overdue: 'Overdue', soon: 'Due within 7 days', later: 'Upcoming' },
+    installations: 'Installations', pendingOrders: 'Open work orders',
+    complete: 'Mark complete', completed: 'Completed',
+    filter: 'Filter', cycle: 'Replacement cycle', days: 'days',
+    lastReplacement: 'Last replacement', nextReplacement: 'Next replacement',
+    completedMessage: id => `${id} was completed.`,
+    importFailed: 'The sample spreadsheet could not be parsed.',
+    importPlan: 'Import plan',
+    importCounts: (customers, added, updated) => `New customers ${customers} · New installations ${added} · Updated installations ${updated}`,
+    importNote: 'Preview only. No records are saved.',
+  },
+  zh: {
+    statuses: { overdue: '已逾期', soon: '7 天内到期', later: '待跟进' },
+    installations: '装机设备', pendingOrders: '待办工单',
+    complete: '标为完成', completed: '已完成',
+    filter: '滤芯', cycle: '更换周期', days: '天',
+    lastReplacement: '上次换芯', nextReplacement: '下次换芯',
+    completedMessage: id => `${id} 已完成。`,
+    importFailed: '示例表格无法解析。',
+    importPlan: '导入计划',
+    importCounts: (customers, added, updated) => `新增客户 ${customers} · 新增装机 ${added} · 更新装机 ${updated}`,
+    importNote: '这一步只预览计划。',
+  },
+}
